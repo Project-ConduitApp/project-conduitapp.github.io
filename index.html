@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conduit, the app for electrical contractors</title>
+<meta name="description" content="Conduit finds new contracts in your Gmail, compares material prices across stores and keeps every job site in order.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbfbfd" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101012" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="img/icon.png">
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>
+  // Before the first paint, so the page never flashes in the wrong colors.
+  try { const t = localStorage.getItem('theme'); if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t } catch {}
+</script>
+<noscript><style>.tabs, #lights, .stores, .search, .bins, .toy, .outlets .rocker { display: none !important }</style></noscript>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="bar">
+  <a class="brand" href="#top"><img src="img/icon.png" alt="" width="30" height="30">Conduit</a>
+  <nav aria-label="On this page">
+    <a href="#contracts">Contracts</a>
+    <a href="#prices">Prices</a>
+    <a href="#jobs">Job sites</a>
+    <a href="#setup">Setup</a>
+    <a href="#privacy">Privacy</a>
+  </nav>
+  <div class="ends">
+    <button class="rocker" id="lights" type="button" role="switch" aria-checked="true" aria-label="Lights" title="Turn the lights off"><i></i></button>
+    <a class="btn small" href="#get">Get Conduit</a>
+  </div>
+</header>
+
+<main id="main">
+  <svg id="pipe" aria-hidden="true"></svg>
+
+  <section class="hero" id="top">
+    <div class="wrap">
+      <h1><span>You run the wire.</span> <span>Conduit runs the office.</span></h1>
+      <p class="lead">Conduit is an app for electrical contractors. It finds new contracts in your Gmail, compares material prices across stores and keeps every job site in order.</p>
+      <p class="actions"><a class="btn" href="#get">Get Conduit</a><a class="btn quiet" href="#contracts">See how it works</a></p>
+    </div>
+    <i data-pipe="start"></i>
+    <div class="wrap stage">
+      <div class="window" id="hero-shot">
+        <img class="by-day" src="img/today.webp" width="2200" height="1376" alt="Conduit's Today screen. It says four new contracts are waiting and lists the tasks for the next days." fetchpriority="high">
+        <img class="by-night" src="img/today-dark.webp" width="2200" height="1376" alt="Conduit's Today screen in dark mode. It says four new contracts are waiting and lists the tasks for the next days." loading="lazy">
+      </div>
+    </div>
+    <i data-pipe="left"></i>
+  </section>
+
+  <section class="scene" id="contracts" data-scene="contracts">
+    <div class="pin">
+      <div class="wrap">
+        <h2><span>A long email goes in.</span> <span>A job comes out.</span></h2>
+        <div class="tabs" role="group" aria-label="Choose a sample email">
+          <button type="button" aria-pressed="true" data-mail="0">Homeowner</button>
+          <button type="button" aria-pressed="false" data-mail="1">Builder</button>
+          <button type="button" aria-pressed="false" data-mail="2">Property manager</button>
+        </div>
+        <div class="reading">
+          <div class="mails">
+            <article class="mail on" aria-label="A sample email from a homeowner">
+              <header><b>Tom Brennan</b><span>Breaker keeps tripping, probably need a new panel</span></header>
+              <p>Hi, Karen Doyle on Main Street gave me your name.</p>
+              <p>It's a 1962 cape with the original 100 amp panel, and the kitchen breaker trips if the microwave and the toaster are on together. We're at <mark data-to="0">14&nbsp;Sycamore Road in Mountainside</mark>.</p>
+              <p>We also have a heat pump going in at the end of next month. So I'm thinking we do it all at once: <mark data-to="1">new service, new panel, and a circuit or two for the kitchen</mark>.</p>
+              <p>Could you come out and give us a quote? Easiest is to text me at <mark data-to="2" class="whole">(908) 555-0163</mark>.</p>
+              <p>Thanks,<br><mark data-to="3">Tom Brennan</mark></p>
+            </article>
+            <article class="mail" aria-label="A sample email from a builder">
+              <header><b>Dana Whitlock</b><span>Invitation to bid: Elm Street Medical Suites, Division 26</span></header>
+              <p>Harbor Point Builders is pricing the interior fit-out at Elm Street Medical Suites, <mark data-to="0">230 Elm Street, Westfield</mark>.</p>
+              <p>We'd like a number from you on the electrical: a 200A panel, nine exam rooms, a nurse station, lighting and controls. The scope is roughly <mark data-to="1" class="whole">4,200 sq ft</mark>.</p>
+              <p>Email is fine, and please break out the lighting as an alternate. Bids are due <mark data-to="2">January 11 by 2:00 PM</mark>.</p>
+              <p>Let me know either way whether you'll be bidding.</p>
+              <p><mark data-to="3">Dana Whitlock</mark><br>Estimator, Harbor Point Builders</p>
+            </article>
+            <article class="mail" aria-label="A sample email from a property manager">
+              <header><b>Alicia Romero</b><span>Electrical work at Maple Court, 24 units</span></header>
+              <p>I manage Maple Court Apartments for Crestline Property Management, at <mark data-to="0">600 Maple Court in Roselle Park</mark>.</p>
+              <p>Our electrician retired. I'm looking for someone to replace <mark data-to="1">the detectors in all 24 units, 48 kitchen and bath receptacles and six exterior lights</mark>.</p>
+              <p>I need a written price for each item so the owner can approve them one at a time. For the year he approved <mark data-to="2" class="whole">up to $15,000</mark>.</p>
+              <p>Regards,<br><mark data-to="3">Alicia Romero</mark></p>
+            </article>
+          </div>
+          <div class="job">
+            <p class="tag">New contract</p>
+            <dl>
+              <div data-fact="0"><dt>Address</dt><dd>14 Sycamore Road, Mountainside</dd></div>
+              <div data-fact="1"><dt>Work</dt><dd>New service, new panel, kitchen circuits</dd></div>
+              <div data-fact="2"><dt>Phone</dt><dd>(908) 555-0163</dd></div>
+              <div data-fact="3"><dt>Client</dt><dd>Tom Brennan</dd></div>
+            </dl>
+          </div>
+          <svg class="wires" aria-hidden="true"></svg>
+        </div>
+        <p class="under">Conduit checks your Gmail every few minutes while it runs and sets new work apart. With your own Claude key it picks out details like these. Without one, built-in rules find the email and fill in what they can.</p>
+      </div>
+    </div>
+    <i data-pipe="right"></i>
+  </section>
+
+  <section class="scene" id="prices" data-scene="prices">
+    <div class="pin">
+      <div class="wrap">
+        <h2><span>Type it once.</span> <span>See what each store charges.</span></h2>
+        <div class="search" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
+          <span id="typed">12/2 NM-B cable</span><i class="caret"></i><em id="amount">250 ft</em>
+        </div>
+        <div class="controls">
+          <div class="tabs" role="group" aria-label="Choose a sample search" id="items">
+            <button type="button" aria-pressed="true">12/2 cable</button>
+            <button type="button" aria-pressed="false">GFCI</button>
+            <button type="button" aria-pressed="false">THHN wire</button>
+            <button type="button" aria-pressed="false">EMT</button>
+          </div>
+          <div class="tabs" role="group" aria-label="Sort the stores by" id="sorts">
+            <button type="button" aria-pressed="true" data-by="value">Best value</button>
+            <button type="button" aria-pressed="false" data-by="total">Price</button>
+            <button type="button" aria-pressed="false" data-by="rating">Rating</button>
+            <button type="button" aria-pressed="false" data-by="days">Delivery</button>
+          </div>
+        </div>
+        <ul class="stores" aria-label="Sample prices"></ul>
+        <p class="under">Conduit weighs price, reviews, shipping and delivery to pick the best value. Totals are for whole rolls and packs, and include shipping when the store states it. Sample prices shown.</p>
+      </div>
+    </div>
+    <i data-pipe="left"></i>
+  </section>
+
+  <section class="buy" id="buy" data-scene="buy">
+    <div class="wrap split">
+      <div>
+        <h2><span>Three stops are worth it.</span> <span>Five aren't.</span></h2>
+        <p class="big"><output id="total" for="stops" aria-live="off">$1,545.85</output></p>
+        <p class="big-note" id="verdict">The third stop saves $21.26 more. Conduit stops here.</p>
+        <label class="range" for="stops"><span>Stores you're willing to use</span>
+          <input type="range" id="stops" min="1" max="5" step="1" value="3" aria-valuetext="3 stores, $1,545.85">
+          <span class="ticks" aria-hidden="true"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></span></label>
+        <p class="body">Conduit works out where to buy each item on your material list. The store amounts are before tax and shipping, and the total includes both. You place every order yourself.</p>
+      </div>
+      <div class="bins" id="bins"></div>
+    </div>
+    <i data-pipe="right"></i>
+  </section>
+
+  <section class="scene dark" id="jobs" data-scene="jobs">
+    <div class="pin">
+      <div class="wrap camera">
+        <div>
+          <h2><span>Every house has its own page.</span></h2>
+          <ol class="stops">
+            <li><button type="button">Everything on one screen</button><p>Client, address, phone and where the job stands, from lead to done.</p></li>
+            <li><button type="button">What's left to spend</button><p>Your costs against the budget and the contract price.</p></li>
+            <li><button type="button">What's next</button><p>Tasks, appointments, deadlines and inspections, in order.</p></li>
+            <li><button type="button">What was said</button><p>Notes, emails, receipts and plans stay with the house they belong to.</p></li>
+          </ol>
+        </div>
+        <div class="lens window"><img id="lens" src="img/job.webp" width="2718" height="1700" alt="The page for a kitchen remodel in Conduit, with its budget, tasks, notes and emails."></div>
+      </div>
+    </div>
+    <i data-pipe="left"></i>
+  </section>
+
+  <section class="more" id="more">
+    <div class="wrap">
+      <h2><span>Go on, try it.</span></h2>
+      <div class="swap">
+        <div class="frame"></div>
+        <ul>
+          <li><h3>Replies you only have to finish</h3><p>Conduit starts the answer. Nothing goes out until you press Send.</p>
+            <div class="toy reply" role="group" aria-label="Try a sample reply">
+              <p class="to"><span>To</span> Tom Brennan</p>
+              <p>Hello Tom,</p>
+              <p>Thank you for reaching out about the work at 14 Sycamore Road. I would like to take a look and put a price together for you.</p>
+              <p>I can come by on <b class="slot" id="slot">[day and time]</b>. Before then, it would help to have any photos you can send.</p>
+              <p>Mike, Reyes Electric</p>
+              <div class="row"><span class="pick" role="group" aria-label="Pick a time"><button type="button" aria-pressed="false">Monday at 4</button><button type="button" aria-pressed="false">Wednesday at 10</button></span><button type="button" class="btn small" id="send" disabled>Send</button></div>
+              <p class="sent" id="sent" role="status"></p>
+            </div></li>
+          <li><h3>Prices that watch themselves</h3><p>Set a target. Conduit tells you when a store gets there.</p>
+            <div class="toy alert" role="group" aria-label="Try a sample price alert">
+              <p class="top"><b>12/2 NM-B, 250 ft</b><span id="bell"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9M10 20.5a2.2 2.2 0 0 0 4 0"/></svg></span></p>
+              <svg id="chart" viewBox="0 0 520 230" aria-hidden="true"></svg>
+              <label class="range" for="target"><span>Tell me at <b id="target-text">$0.640</b> per ft</span>
+                <input type="range" id="target" min="0.6" max="0.74" step="0.002" value="0.64"></label>
+              <p id="alert-text" role="status">Waiting. The best price now is $0.658 at SupplyHouse.</p>
+            </div></li>
+          <li><h3>What's on the van</h3><p>Count your stock once. Conduit shows what's running low.</p>
+            <div class="toy stock" role="group" aria-label="Try the sample stock list"><p class="top"><b>Stock</b><span id="low" role="status">3 running low</span></p><ul id="shelf"></ul></div></li>
+          <li><h3>Ask for an address</h3><p>Type a client, a street or a company and get the job with its emails.</p>
+            <div class="toy ask" role="group" aria-label="Try a sample search">
+              <label for="ask">What do you need?</label>
+              <input id="ask" type="text" autocomplete="off" spellcheck="false" placeholder="Name or address">
+              <span class="pick" id="hints"><button type="button">Birchwood</button><button type="button">Karen Doyle</button><button type="button">Garwood</button></span>
+              <div id="answer" role="status"></div>
+            </div></li>
+        </ul>
+      </div>
+    </div>
+    <i data-pipe="right"></i>
+  </section>
+
+  <section class="setup" id="setup">
+    <div class="wrap">
+      <h2><span>Set up in about ten minutes.</span></h2>
+      <ol>
+        <li><h3>Install it</h3><p>Open the file you were sent. Your computer will ask if you trust it, and the email you got says what to press. After that, Conduit opens like any other app.</p></li>
+        <li><h3>Sign in with Google</h3><p>Choose the account your work comes in on. Conduit starts reading your mail for new jobs right away.</p></li>
+        <li><h3>Turn on live prices</h3><p>Add your own free key from SerpApi, a price search service. Conduit shows you where to get it and where to paste it.</p></li>
+      </ol>
+      <p class="aside"><b>Want more from it?</b> Add your own Claude key and Conduit also sums up each new contract, writes replies from the email itself, reads receipts and plans, and answers questions about your jobs. Anthropic, which makes Claude, charges you for what you use. Without it, Conduit sorts mail with built-in rules.</p>
+    </div>
+    <i data-pipe="left"></i>
+  </section>
+
+  <section class="privacy" id="privacy">
+    <div class="wrap">
+      <h2><span>Your mail is kept on your computer.</span></h2>
+      <p class="lead">Conduit has no server that collects it, and Claude only gets it if you turn Claude on. Flip the switches to see what each service gets.</p>
+      <div class="circuit">
+        <div class="home"><b>Your computer</b><ul><li>Emails</li><li>Job sites</li><li>Prices</li><li>Stock</li></ul></div>
+        <svg class="wires" aria-hidden="true"></svg>
+        <ul class="outlets">
+          <li class="on"><span class="rocker fixed" aria-hidden="true"><i></i></span><div><b>Gmail</b><p>Conduit reads your mail, saves drafts and sends the replies you approve. This is how you sign in, so it's always on.</p></div></li>
+          <li><button class="rocker" type="button" role="switch" aria-checked="false" aria-label="Price service"><i></i></button><div><b>Price service</b><p data-on="Gets your search words and your ZIP code. Product pictures load from the stores, Google or the service." data-off="Off. Nothing is sent, and you compare prices you type in.">Gets your search words and your ZIP code. Product pictures load from the stores, Google or the service.</p></div></li>
+          <li><button class="rocker" type="button" role="switch" aria-checked="false" aria-label="Claude"><i></i></button><div><b>Claude</b><p data-on="Reads your email, except obvious ads and store receipts, and the lists, receipts, plans and questions you give it. A question can also bring in your emails, jobs, stock and prices." data-off="Off. Nothing is sent, and built-in rules sort your mail.">Reads your email, except obvious ads and store receipts, and the lists, receipts, plans and questions you give it. A question can also bring in your emails, jobs, stock and prices.</p></div></li>
+        </ul>
+      </div>
+      <dl>
+        <div><dt>Why it asks for Gmail</dt><dd>To find new contracts, requests, deadlines and material lists in your mail, and to save drafts and send the replies you approve. Google asks you to allow both when you sign in.</dd></div>
+        <div><dt>What it never does</dt><dd>It doesn't delete your email, send anything by itself or place orders.</dd></div>
+      </dl>
+      <p class="more"><a href="privacy.html">Read the privacy policy</a></p>
+    </div>
+    <i data-pipe="end"></i>
+  </section>
+
+  <section class="get" id="get">
+    <div class="wrap">
+      <div id="plug"><img src="img/icon.png" width="168" height="168" alt=""></div>
+      <h2><span>Get Conduit</span></h2>
+      <!-- When the files are online, replace each <span class="btn off"> with <a class="btn" href="LINK">Download for ...</a> -->
+      <p class="actions"><span class="btn off">Windows, coming soon</span><span class="btn off">Mac, coming soon</span></p>
+      <p class="body">Conduit is shared privately between people who know each other.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><a href="privacy.html">Privacy policy</a></p>
+    <p>The people, jobs and prices on this page are made up.</p>
+    <p>Store names belong to their owners. Conduit isn't affiliated with them, Google or Anthropic.</p>
+  </div>
+</footer>
+<script src="lights.js" defer></script>
+<script src="site.js" defer></script>
+</body>
+</html>
